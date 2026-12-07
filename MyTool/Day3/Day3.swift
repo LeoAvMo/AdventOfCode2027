@@ -88,6 +88,77 @@ func Day3() -> Int {
     return total
 }
 
+func isInGridBounds(_ i: Int, _ j: Int, _ n: Int, _ m: Int) -> Bool {
+    return i >= 0 && i < n && j >= 0 && j < m
+}
+
+func addSquares(_ grid: inout [[Bool]], _ i: Int, _ j: Int, _ n: Int, _ m: Int) -> Int {
+    var totalSquares: Int = 0
+    var steps: Int = 1
+    var isSquare = false
+    
+    while i + steps < n || j + steps < m {
+        for k in i..<i+steps {
+            var square: [Bool] = [
+             grid[i][j+k],
+             grid[i+k][j+steps],
+             grid[i+steps][j+k],
+             grid[i+k][j]
+            ]
+            
+            // Check if all values in square are true
+            for val in square {
+                if !val {
+                    isSquare = false
+                    break
+                }
+                isSquare = true
+            }
+            
+            if isSquare {
+                totalSquares += 1
+            }
+        }
+        steps += 1
+    }
+    return totalSquares
+}
+
+func Day3PartTwo() -> Int {
+    readFile()
+    
+    var grid: [[Bool]] = []
+    
+    // Saving each number's frequency in the dictionary
+    while let line = readLine() {
+        var row: [Bool] = []
+        for c in line {
+            if c == "#" {
+                row.append(true)
+            } else {
+                row.append(false)
+            }
+        }
+        grid.append(row)
+    }
+    
+    // [r][c]
+    var n: Int = grid.count    // Amout of rows
+    var m: Int = grid[0].count // Amount of columns
+    
+    // Amount of squares
+    var total: Int = 0
+    
+    for i in 0..<n {
+        for j in 0..<m {
+            total += addSquares(&grid, i, j, n, m)
+        }
+    }
+    
+    
+    return total
+}
+
 #Playground {
-    print(Day3())
+    // print(Day3PartTwo())
 }
